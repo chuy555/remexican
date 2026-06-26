@@ -1,0 +1,452 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas Mexicanas 🇲🇽 | Platillos Típicos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght=700&family=Poppins:wght=400;500&display=swap');
+
+        :root {
+            --verde: #006400;
+            --rojo: #C8102E;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fffaf0;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--rojo);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #e63939;
+            transform: translateY(-5px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--verde);
+        }
+
+        .recetas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .receta-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .receta-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .receta-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .receta-info {
+            padding: 1.5rem;
+        }
+
+        .receta-info h3 {
+            color: var(--rojo);
+            margin-bottom: 0.8rem;
+            font-size: 1.6rem;
+        }
+
+        .tiempo {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-receta {
+            background: var(--verde);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-receta:hover {
+            background: #004d00;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: var(--rojo);
+        }
+
+        .ingredientes, .pasos {
+            margin-bottom: 2rem;
+        }
+
+        .ingredientes ul, .pasos ol {
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .ingredientes li, .pasos li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #222;
+            color: #ddd;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .bandera {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">MexiCocina 🇲🇽</div>
+            <ul class="nav-links">
+                <li><a href="#recetas">Recetas</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Platillos Típicos de México</h1>
+            <p>Descubre las recetas más auténticas de la gastronomía mexicana. Desde los tacos hasta el mole, ¡vive la experiencia de México en tu cocina!</p>
+            <a href="#recetas" class="btn">Ver Recetas</a>
+        </div>
+    </section>
+
+    <!-- Recetas -->
+    <section id="recetas" class="container">
+        <h2>Nuestras Recetas Favoritas</h2>
+        
+        <div class="recetas-grid">
+            <!-- Tarjeta 1: Tacos al Pastor -->
+            <div class="receta-card">
+                <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=600&auto=format&fit=crop" alt="Tacos al Pastor">
+                <div class="receta-info">
+                    <h3>Tacos al Pastor</h3>
+                    <p class="tiempo">⏱️ Tiempo: 45 mins | 🌶️ Dificultad: Media</p>
+                    <p>El clásico e inconfundible sabor de la carne de cerdo marinada en achiote, acompañada de piña, cilantro y cebolla.</p>
+                    <br>
+                    <button class="btn-receta" onclick="openModal('tacos')">Ver Receta</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Mole Poblano -->
+            <div class="receta-card">
+                <img src="mole poblano 666.jpg" alt="Mole Poblano">
+                <div class="receta-info">
+                    <h3>Mole Poblano</h3>
+                    <p class="tiempo">⏱️ Tiempo: 120 mins | 🌶️ Dificultad: Alta</p>
+                    <p>Una joya prehispánica que mezcla chiles, especias y chocolate oscuro para bañar una tierna pieza de pollo.</p>
+                    <br>
+                    <button class="btn-receta" onclick="openModal('mole')">Ver Receta</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Pozole Rojo -->
+            <div class="receta-card">
+                <img src="pozole rojo 777.jpg" alt="Pozole Rojo">
+                <div class="receta-info">
+                    <h3>Pozole Rojo</h3>
+                    <p class="tiempo">⏱️ Tiempo: 90 mins | 🌶️ Dificultad: Media</p>
+                    <p>Un caldo reconfortante a base de maíz tierno, carne de cerdo deshebrada y una deliciosa salsa de chiles secos.</p>
+                    <br>
+                    <button class="btn-receta" onclick="openModal('pozole')">Ver Receta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- El Modal Único Interactiva -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" style="margin-bottom: 0; font-size: 2rem;">Título de Receta</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="ingredientes">
+                    <h3>Ingredientes:</h3>
+                    <ul id="modalIngredients"></ul>
+                </div>
+                <div class="pasos">
+                    <h3>Pasos de preparación:</h3>
+                    <ol id="modalSteps"></ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="bandera">🇲🇽</div>
+        
+
+    <!-- JavaScript para manejar el contenido del Modal -->
+    <script>
+        // Base de datos local de las recetas
+        const recetasData = {
+            tacos: {
+                title: "Tacos al Pastor",
+                ingredients: [
+                    "1 kg de lomo de cerdo cortado en filetes delgados",
+                    "3 chiles guajillo limpios y desvenados",
+                    "2 chiles achiote en barra (aprox. 50g)",
+                    "1/4 taza de vinagre blanco",
+                    "1/2 taza de jugo de piña",
+                    "1 cebolla y 2 dientes de ajo",
+                    "Tortillas de maíz, piña picada, cilantro y cebolla picada para servir"
+                ],
+                steps: [
+                    "Licúa los chiles guajillo hidratados, el achiote, el vinagre, el jugo de piña, el ajo y la mitad de la cebolla hasta obtener un adobo suave.",
+                    "Marina los filetes de carne de cerdo con el adobo durante al menos 2 horas en el refrigerador.",
+                    "Cocina la carne a fuego alto en una sartén grande (o parrilla) hasta que esté bien dorada y córtala en trozos pequeños.",
+                    "Calienta las tortillas, agrega la carne picada y decora con piña, cilantro, cebolla y tu salsa favorita."
+                ]
+            },
+            mole: {
+                title: "Mole Poblano",
+                ingredients: [
+                    "4 piezas de pollo cocidas",
+                    "4 chiles anchos y 4 chiles pasilla",
+                    "2 chiles mulatos (todos limpios y sin semillas)",
+                    "1/2 barra de chocolate de mesa oscuro",
+                    "1/4 taza de almendras y 1/4 taza de pasas",
+                    "1 tableta de pan tostado o tortilla fría",
+                    "Caldo de pollo (el necesario)",
+                    "Ajonjolí tostado para decorar"
+                ],
+                steps: [
+                    "Fríe ligeramente los chiles secos cuidando que no se quemen, y luego hidrátalos en agua caliente.",
+                    "Fríe las almendras, pasas, ajo, cebolla y el pan/tortilla en la misma sartén.",
+                    "Licúa todos los ingredientes fritos e hidratados junto con un poco de caldo de pollo hasta lograr una pasta fina.",
+                    "Cocina la pasta en una olla grande, añade el chocolate y deja que se disuelva. Cocina a fuego lento moviendo constantemente hasta que espese y suelte grasa en la superficie.",
+                    "Agrega el pollo cocido, calienta unos minutos más y sirve espolvoreado con ajonjolí."
+                ]
+            },
+            pozole: {
+                title: "Pozole Rojo",
+                ingredients: [
+                    "1 kg de maíz pozolero precocido",
+                    "1 kg de carne de cerdo (cabeza, lomo o espaldilla) en cubos",
+                    "5 chiles guajillo y 2 chiles ancho desvenados",
+                    "1 cabeza de ajo y 1 cebolla blanca",
+                    "Sal al gusto",
+                    "Para acompañar: Lechuga picada, rábanos, orégano, chile en polvo, tostadas y limones"
+                ],
+                steps: [
+                    "En una olla grande pon a hervir el maíz junto con la mitad de la cebolla y la cabeza de ajo durante una hora o hasta que el maíz empiece a florear.",
+                    "Agrega la carne de cerdo y sal al agua; cocina a fuego medio hasta que la carne esté completamente tierna (aprox. 1 hora).",
+                    "Mientras tanto, hierve los chiles secos y licúalos con un poco de agua, ajo y cebolla. Cuela la salsa y vacíala directo a la olla del pozole.",
+                    "Deja hervir todo junto por 20 minutos más para que los sabores se integren.",
+                    "Sirve bien caliente en platos hondos y coloca los acompañamientos en la mesa para que cada quien lo prepare a su gusto."
+                ]
+            }
+        };
+
+        const modal = document.getElementById('recipeModal');
+
+        function openModal(id) {
+            const receta = recetasData[id];
+            if (!receta) return;
+
+            document.getElementById('modalTitle').innerText = receta.title;
+            
+            // Renderizar ingredientes
+            const ingUl = document.getElementById('modalIngredients');
+            ingUl.innerHTML = "";
+            receta.ingredients.forEach(ing => {
+                const li = document.createElement('li');
+                li.innerText = ing;
+                ingUl.appendChild(li);
+            });
+
+            // Renderizar pasos
+            const stepOl = document.getElementById('modalSteps');
+            stepOl.innerHTML = "";
+            receta.steps.forEach(step => {
+                const li = document.createElement('li');
+                li.innerText = step;
+                stepOl.appendChild(li);
+            });
+
+            // Mostrar el modal
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Cerrar si hacen clic fuera de la caja blanca
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
+                                                                                                                       
